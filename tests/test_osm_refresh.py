@@ -32,7 +32,10 @@ class RefreshTests(unittest.TestCase):
             meta=build(pbf,db,(-4.2,5.1,-3.8,5.5))
             self.assertEqual(meta['counts']['inserted'],1)
             self.assertIsNone(meta['source_published_update'])
-            self.assertEqual(search(db,category='cafe',query='etoile')['items'][0]['source_id'],'node/42')
+            found=search(db,category='cafe',query='etoile')
+            self.assertEqual(found['items'][0]['source_id'],'node/42')
+            self.assertEqual(found['source'],meta['source'])
+            self.assertIsNone(found['source_published_update'])
             overture=Path(folder)/'places.geojson'
             overture.write_text(json.dumps({'type':'FeatureCollection','features':[
                 {'type':'Feature','id':'over/1','properties':{'names':{'primary':'Café Étoile'},
