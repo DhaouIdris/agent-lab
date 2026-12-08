@@ -10,7 +10,7 @@ Invoke-WebRequest https://download.geofabrik.de/africa/ivory-coast-latest.osm.pb
 .\.venv\Scripts\python.exe -c "from experiments.place_catalog import search; print(search('local_data/lieux_osm_new.sqlite',category='restaurant',limit=3))"
 ```
 
-Garder le catalogue initial pour comparer les IDs, les noms et la qualité sur un échantillon de lieux connus avant de changer `--db` dans `chat_cli`. La date de publication du PBF n'est pas inventée : SHA-256 et nom de fichier sont enregistrés, et il faut noter séparément la date du téléchargement.
+Garder le catalogue initial pour comparer les IDs, les noms et la qualité sur un échantillon de lieux connus avant de changer `--db` dans `chat_cli`. L'audit comparatif lisible et ses commandes figurent dans [CATALOGUE_QUALITY.md](CATALOGUE_QUALITY.md). La date de publication du PBF n'est pas inventée : SHA-256 et nom de fichier sont enregistrés, et il faut noter séparément la date du téléchargement.
 
 ## Échantillon Overture Abidjan
 

@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from experiments.osm_refresh import build,category
 from experiments.place_catalog import search
-from experiments.compare_overture import compare
+from experiments.compare_overture import compare,render
 
 
 class RefreshTests(unittest.TestCase):
@@ -45,5 +45,7 @@ class RefreshTests(unittest.TestCase):
             report=compare(db,overture)
             self.assertEqual(report['probable_exact_name_within_100m'],1)
             self.assertEqual(report['with_freeform_address'],1)
+            self.assertEqual(report['probable_matches_with_candidate_address'],1)
             self.assertEqual(report['examples_for_manual_review'][0]['osm_source_id'],'node/42')
+            self.assertIn('Rue A',render(report))
             with self.assertRaises(ValueError):build(pbf,db)
