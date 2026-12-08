@@ -23,6 +23,8 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual(r['items'][0]['map_url'],'https://www.openstreetmap.org/way/1')
         self.assertFalse(r['current_status_verified'])
         self.assertIn('OpenStreetMap',r['attribution'])
+        self.assertEqual(r['source'],'https://data.gouv.ci/datasets/hotels-et-restauration-en-cote-divoire')
+        self.assertEqual(r['source_published_update'],'2022-09-23')
     def test_rejects_overwrite_and_sql_wildcard(self):
         import_csv(self.csv,self.db)
         with self.assertRaises(ValueError):import_csv(self.csv,self.db)

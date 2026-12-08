@@ -97,6 +97,10 @@ def search(db_path,category=None,district=None,query=None,limit=10):
     con=sqlite3.connect(Path(db_path).resolve().as_uri()+'?mode=ro',uri=True)
     con.row_factory=sqlite3.Row
     try:
+        # A refreshed OSM catalogue must retain its own provenance in search results.
+        metadata={key:json.loads(value) for key,value in con.execute('SELECT key,value FROM metadata')}
+        if not metadata.get('source') or not metadata.get('attribution'):
+            raise ValueError('Catalogue source metadata is missing')
         clauses=[];params=[]
         if category:clauses.append('category=?');params.append(category)
         # Literal substring match; LIKE wildcards in user input have no special meaning.
@@ -115,7 +119,7 @@ def search(db_path,category=None,district=None,query=None,limit=10):
         items=[dict(x) for x in con.execute(sql,params)]
         for place in items:
             place['map_url']=osm_place_url(place['source_id'])
-        return {'items':items,'limit':limit,'current_status_verified':False,'warning':'Names and mapped positions are used as place data for this experiment. Street addresses, current opening hours, prices and availability are not supplied; locality filtering can miss entries.','source':SOURCE,'attribution':ATTRIBUTION}
+        return {'items':items,'limit':limit,'current_status_verified':metadata.get('current_status_verified',False),'warning':'Names and mapped positions are used as place data for this experiment. Street addresses, current opening hours, prices and availability are not supplied; locality filtering can miss entries.','source':metadata['source'],'attribution':metadata['attribution'],'source_published_update':metadata.get('source_published_update')}
     finally:con.close()
 
 def main():
