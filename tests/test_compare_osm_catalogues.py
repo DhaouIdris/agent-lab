@@ -2,6 +2,7 @@ import json
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
@@ -13,7 +14,7 @@ from experiments.place_catalog import norm
 
 
 def catalogue(path, source, rows):
-    with sqlite3.connect(path) as con:
+    with closing(sqlite3.connect(path)) as con:
         con.executescript('''CREATE TABLE places (source_id TEXT PRIMARY KEY, name TEXT, category TEXT,
           district TEXT, latitude REAL, longitude REAL, name_norm TEXT, district_norm TEXT);
           CREATE TABLE metadata (key TEXT PRIMARY KEY,value TEXT NOT NULL);''')
@@ -22,6 +23,7 @@ def catalogue(path, source, rows):
         con.executemany('INSERT INTO metadata VALUES (?,?)',
                         [('source',json.dumps(source)),('file_sha256',json.dumps('a'*64)),
                          ('source_published_update',json.dumps(None))])
+        con.commit()
 
 
 class ComparisonTests(unittest.TestCase):

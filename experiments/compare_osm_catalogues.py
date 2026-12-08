@@ -8,6 +8,7 @@ import math
 import re
 import sqlite3
 from collections import Counter
+from contextlib import closing
 from pathlib import Path
 
 from experiments.compare_overture import distance_m
@@ -18,7 +19,7 @@ def load_catalogue(path):
     path = Path(path)
     if not path.is_file():
         raise ValueError(f'Catalogue does not exist: {path}')
-    with sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True) as con:
+    with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as con:
         metadata = {key: json.loads(value) for key, value in con.execute('SELECT key,value FROM metadata')}
         if not metadata.get('source') or not metadata.get('file_sha256'):
             raise ValueError(f'Catalogue metadata is incomplete: {path}')
