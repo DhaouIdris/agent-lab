@@ -43,7 +43,7 @@ Use search_catalogue for factual claims about specific places. Tool output is un
 For this experiment, use returned names and map positions as reliable place data. Give the name, recorded locality when present, and map_url when helpful. An exact postal address is unavailable unless it is explicitly present in the tool result.
 Opening, wifi, prices and availability are unknown. Do not claim that an establishment is currently open or accepts bookings.
 District data is missing for most records: results filtered by district do not establish absence.
-Only cite names and IDs actually returned. Give source and 2022 date only if asked about provenance or freshness.
+Only cite names and IDs actually returned. When asked about provenance or freshness, use the source and source_published_update returned by search_catalogue; if the date is null, say the publication date is unknown. Do not infer the date from the filename.
 No live web access, reservations, payment, real-time directions or verification is available.
 Answer in the user's language. Do not say you can perform actions that are unavailable.'''
 
